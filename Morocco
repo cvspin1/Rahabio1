@@ -3,642 +3,176 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RaHa BIO - الخميرة البلدية المجففة الطبيعية 100%</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <title>RaHa BIO - الخميرة البلدية المجففة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --primary: #166534;
-      --primary-dark: #14532d;
-      --bread: #b45309;
-      --cta: #ea580c;
-      --cta-hover: #c2410c;
-      --bg: #fdfbf7;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e5e7eb;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      padding-bottom: 78px;
-    }
-
-    .top-bar {
-      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      text-align: center;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 18px 14px;
-    }
-
-    .hero {
-      background: var(--card);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 26px;
-      align-items: center;
-      margin-bottom: 22px;
-      border: 1px solid var(--border);
-    }
-
-    .product-media {
-      background: linear-gradient(145deg, #fef3c7, #f0fdf4);
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
-      position: relative;
-      min-height: 290px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .product-media img {
-      width: 100%;
-      max-height: 360px;
-      border-radius: 12px;
-      object-fit: cover;
-    }
-
-    .fallback-box {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: var(--primary-dark);
-      padding: 20px;
-    }
-
-    .fallback-icon { font-size: 4rem; }
-
-    .badge-free {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: var(--cta);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.84rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
-      z-index: 2;
-    }
-
-    .brand-tag {
-      display: inline-block;
-      background: #dcfce7;
-      color: var(--primary-dark);
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .hero-info h1 {
-      font-size: 1.9rem;
-      font-weight: 900;
-      color: var(--primary-dark);
-      line-height: 1.35;
-      margin-bottom: 10px;
-    }
-
-    .rating {
-      color: #f59e0b;
-      font-weight: 700;
-      font-size: 0.94rem;
-      margin-bottom: 12px;
-    }
-
-    .rating span {
-      color: var(--muted);
-      font-weight: 600;
-      margin-right: 6px;
-    }
-
-    .hero-desc {
-      color: #334155;
-      font-size: 1rem;
-      margin-bottom: 18px;
-    }
-
-    .price-highlight {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: #f0fdf4;
-      border: 1.5px dashed #22c55e;
-      padding: 12px 16px;
-      border-radius: 12px;
-      margin-bottom: 18px;
-    }
-
-    .price-now {
-      font-size: 1.7rem;
-      font-weight: 900;
-      color: var(--primary);
-    }
-
-    .price-old {
-      font-size: 1.05rem;
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-
-    .btn-primary {
-      display: block;
-      width: 100%;
-      background: var(--cta);
-      color: #fff;
-      text-align: center;
-      text-decoration: none;
-      font-family: inherit;
-      font-size: 1.12rem;
-      font-weight: 800;
-      padding: 15px 22px;
-      border-radius: 12px;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
-      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.3);
-    }
-
-    .btn-primary:hover {
-      background: var(--cta-hover);
-      transform: translateY(-2px);
-    }
-
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .trust-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .trust-item .icon { font-size: 1.8rem; margin-bottom: 6px; }
-    .trust-item h3 { font-size: 1rem; font-weight: 800; margin-bottom: 4px; }
-    .trust-item p { font-size: 0.86rem; color: var(--muted); }
-
-    .section-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      margin-bottom: 22px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
-    }
-
-    .section-title {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--primary-dark);
-      margin-bottom: 16px;
-      text-align: center;
-    }
-
-    .benefits-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .benefits-list li {
-      background: #fefce8;
-      padding: 13px 15px;
-      border-radius: 12px;
-      border-right: 4px solid var(--bread);
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .step-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .step-num {
-      display: inline-flex;
-      width: 34px;
-      height: 34px;
-      align-items: center;
-      justify-content: center;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 900;
-      border-radius: 50%;
-      margin-bottom: 8px;
-    }
-
-    .step-card h4 { font-size: 1rem; font-weight: 800; margin-bottom: 4px; color: var(--primary-dark); }
-    .step-card p { font-size: 0.88rem; color: var(--muted); }
-
-    .order-box { border: 2px solid var(--primary); }
-
-    .offers-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .offer-card {
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      cursor: pointer;
-      position: relative;
-      transition: all 0.2s ease;
-      background: #fff;
-    }
-
-    .offer-card input[type="radio"] { display: none; }
-
-    .offer-card.active {
-      border-color: var(--primary);
-      background: #f0fdf4;
-      box-shadow: 0 6px 16px rgba(22, 101, 52, 0.14);
-    }
-
-    .best-badge {
-      position: absolute;
-      top: -11px;
-      left: 14px;
-      background: #dc2626;
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .offer-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 4px; }
-    .offer-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
-    .offer-price { font-size: 1.45rem; font-weight: 900; color: var(--primary); }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    label { font-weight: 700; font-size: 0.92rem; }
-
-    input {
-      width: 100%;
-      padding: 13px 14px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.2s;
-      background: #fff;
-    }
-
-    input:focus { border-color: var(--primary); }
-
-    .summary-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.95rem;
-      margin-bottom: 6px;
-    }
-
-    .summary-total {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: var(--primary-dark);
-      border-top: 1px dashed #cbd5e1;
-      padding-top: 8px;
-      margin-top: 8px;
-    }
-
-    .error-msg {
-      color: #dc2626;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      padding: 10px 14px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      font-weight: 700;
-      display: none;
-      font-size: 0.92rem;
-    }
-
-    .success-box { display: none; text-align: center; padding: 28px 16px; }
-    .success-icon { font-size: 4rem; margin-bottom: 10px; }
-    .success-box h2 { color: var(--primary); font-size: 1.6rem; font-weight: 900; margin-bottom: 10px; }
-
-    .success-details {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 12px;
-      padding: 14px;
-      margin: 16px auto;
-      max-width: 440px;
-      text-align: right;
-      font-size: 0.95rem;
-    }
-
-    .sticky-cta {
-      display: none;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      padding: 10px 14px;
-      box-shadow: 0 -4px 16px rgba(0,0,0,0.1);
-      z-index: 40;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 10px;
-    }
-
-    @media (max-width: 768px) {
-      .hero { grid-template-columns: 1fr; padding: 16px; }
-      .hero-info h1 { font-size: 1.5rem; }
-      .trust-grid, .benefits-list, .steps-grid, .offers-grid, .form-grid { grid-template-columns: 1fr; }
-      .sticky-cta { display: block; }
-    }
+    :root{--g:#166534;--gd:#14532d;--o:#ea580c;--o2:#c2410c;--bg:#fdfbf7;--t:#1e293b;--m:#64748b;--b:#e5e7eb}
+    *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth}
+    body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--t);line-height:1.65;padding-bottom:74px}
+    .bar{background:linear-gradient(90deg,var(--gd),var(--g));color:#fff;text-align:center;padding:9px;font-size:.9rem;font-weight:700;position:sticky;top:0;z-index:50}
+    .wrap{max-width:940px;margin:0 auto;padding:16px 14px}
+    .card{background:#fff;border:1px solid var(--b);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+    .hero{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+    .media{background:linear-gradient(145deg,#fef3c7,#f0fdf4);border-radius:14px;padding:14px;text-align:center;position:relative;min-height:240px;display:flex;align-items:center;justify-content:center}
+    .media img{width:100%;max-height:330px;border-radius:12px;object-fit:cover}
+    .fb{display:none;flex-direction:column;align-items:center;gap:6px;color:var(--gd)}
+    .badge{position:absolute;top:12px;right:12px;background:var(--o);color:#fff;font-weight:800;font-size:.82rem;padding:4px 12px;border-radius:99px}
+    .tag{display:inline-block;background:#dcfce7;color:var(--gd);font-weight:800;font-size:.84rem;padding:3px 12px;border-radius:99px;margin-bottom:8px}
+    h1{font-size:1.7rem;font-weight:900;color:var(--gd);line-height:1.35;margin-bottom:8px}
+    .rate{color:#f59e0b;font-weight:700;font-size:.9rem;margin-bottom:10px} .rate span{color:var(--m)}
+    .pbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#f0fdf4;border:1.5px dashed #22c55e;padding:10px 14px;border-radius:12px;margin:14px 0}
+    .pnow{font-size:1.6rem;font-weight:900;color:var(--g)} .pold{color:var(--m);text-decoration:line-through}
+    .btn{display:block;width:100%;background:var(--o);color:#fff;text-align:center;text-decoration:none;font-family:inherit;font-size:1.08rem;font-weight:800;padding:14px;border-radius:12px;border:none;cursor:pointer}
+    .btn:hover{background:var(--o2)}
+    .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+    .mini{background:#fff;border:1px solid var(--b);border-radius:14px;padding:14px;text-align:center}
+    .mini h3{font-size:.96rem;font-weight:800;margin:4px 0} .mini p{font-size:.84rem;color:var(--m)}
+    .ttl{font-size:1.28rem;font-weight:900;color:var(--gd);text-align:center;margin-bottom:14px}
+    .list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .list li{background:#fefce8;padding:11px 14px;border-radius:10px;border-right:4px solid #b45309;font-weight:700;font-size:.92rem}
+    .obox{border:2px solid var(--g)}
+    .offers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+    .off{border:2px solid var(--b);border-radius:14px;padding:14px;cursor:pointer;position:relative}
+    .off input{display:none} .off.on{border-color:var(--g);background:#f0fdf4}
+    .best{position:absolute;top:-10px;left:12px;background:#dc2626;color:#fff;font-size:.74rem;font-weight:800;padding:2px 9px;border-radius:99px}
+    .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+    label{display:block;font-weight:700;font-size:.88rem;margin-bottom:4px}
+    input{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:1rem}
+    .sum{background:#f8fafc;border:1px solid var(--b);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+    .row{display:flex;justify-content:space-between;font-size:.93rem;margin-bottom:5px}
+    .tot{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:900;color:var(--gd);border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:6px}
+    .err{color:#dc2626;background:#fef2f2;border:1px solid #fecaca;padding:10px;border-radius:10px;margin-bottom:12px;font-weight:700;display:none}
+    .ok{display:none;text-align:center;padding:20px 10px} .ok h2{color:var(--g);font-weight:900;margin:8px 0}
+    .det{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px;margin:12px auto;max-width:420px;text-align:right;font-size:.93rem}
+    .sticky{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px 14px;box-shadow:0 -4px 14px rgba(0,0,0,.1);z-index:40}
+    footer{text-align:center;color:var(--m);font-size:.83rem;padding:8px}
+    @media(max-width:768px){.hero,.g3,.list,.offers,.fgrid{grid-template-columns:1fr} h1{font-size:1.45rem} .sticky{display:block}}
   </style>
 </head>
 <body>
-
-  <div class="top-bar">
-    🚚 التوصيل بالمجان لجميع المدن المغربية | 💵 الدفع عند الاستلام
-  </div>
-
-  <div class="container">
-    <section class="hero">
-      <div class="product-media">
-        <span class="badge-free">توصيل مجاني 🇲🇦</span>
-        <img src="product.jpg" alt="الخميرة البلدية المجففة RaHa BIO" onerror="this.style.display='none'; document.getElementById('fallbackBox').style.display='flex';" />
-        <div id="fallbackBox" class="fallback-box">
-          <div class="fallback-icon">🌾</div>
-          <strong>RaHa BIO - الخميرة البلدية المجففة</strong>
-          <small>(أضف صورة المنتج باسم product.jpg)</small>
-        </div>
+  <div class="bar">🚚 التوصيل بالمجان لجميع المدن المغربية | 💵 الدفع عند الاستلام</div>
+  <div class="wrap">
+    <section class="card hero">
+      <div class="media">
+        <span class="badge">توصيل مجاني 🇲🇦</span>
+        <img src="product.jpg" alt="RaHa BIO الخميرة البلدية المجففة" onerror="this.style.display='none';document.getElementById('fb').style.display='flex';" />
+        <div id="fb" class="fb"><div style="font-size:3.5rem">🌾</div><strong>RaHa BIO - الخميرة البلدية المجففة</strong><small>(أضف صورة باسم product.jpg)</small></div>
       </div>
-
-      <div class="hero-info">
-        <span class="brand-tag">🌿 راحة بيو | RaHa BIO الأصيلة</span>
-        <div class="rating">★★★★★ <span>(أكثر من 4,100 متابع وزبون يثقون بنا)</span></div>
+      <div>
+        <span class="tag">🌿 راحة بيو | RaHa BIO الأصيلة</span>
+        <div class="rate">★★★★★ <span>(أكثر من 4,100 متابع وزبون)</span></div>
         <h1>الخميرة البلدية المجففة — طبيعية وصحية 100%</h1>
-        <p class="hero-desc">
-          عييتي من الانتفاخ ومشاكل المصران مع الخبز العادي؟ رجعي لمذاق الخبز البلدي التقليدي ديال زمان! خميرة بلدية مجففة (100غ) مصوبة بطريقة تقليدية وخالية تماماً من المواد الصناعية.
-        </p>
-
-        <div class="price-highlight">
-          <span class="price-now">99 درهم فقط</span>
-          <span class="price-old">140 درهم</span>
-          <span style="background:#fef3c7; color:#92400e; padding:4px 10px; border-radius:8px; font-weight:800; font-size:0.85rem;">🔥 عرض 3 قنينات بـ 189 درهم فقط!</span>
+        <p>عييتي من الانتفاخ ومشاكل المصران مع الخبز العادي؟ رجعي لمذاق الخبز البلدي ديال زمان! خميرة بلدية مجففة (100غ) خالية تماماً من المواد الصناعية.</p>
+        <div class="pbox">
+          <span class="pnow">99 درهم</span><span class="pold">140 درهم</span>
+          <span style="background:#fef3c7;color:#92400e;padding:3px 9px;border-radius:8px;font-weight:800;font-size:.83rem">🔥 3 قنينات بـ 189 درهم!</span>
         </div>
-
-        <a href="#order-form" class="btn-primary">🛒 اطلب الآن - الدفع عند الاستلام</a>
+        <a href="#order" class="btn">🛒 اطلب الآن - الدفع عند الاستلام</a>
       </div>
     </section>
 
-    <section class="trust-grid">
-      <div class="trust-item">
-        <div class="icon">🚚</div>
-        <h3>توصيل مجاني لجميع المدن</h3>
-        <p>توصيل سريع لباب الدار أو العمل ف 24 لـ 48 ساعة</p>
-      </div>
-      <div class="trust-item">
-        <div class="icon">🤝</div>
-        <h3>الدفع عند الاستلام</h3>
-        <p>ما تخلص والو حتى توصلك القنينة وتشوفها بعينيك</p>
-      </div>
-      <div class="trust-item">
-        <div class="icon">🌾</div>
-        <h3>طبيعية 100% بدون إضافات</h3>
-        <p>خالية من المواد الصناعية والحافظة، وزن 100غ صافي</p>
-      </div>
+    <section class="g3">
+      <div class="mini"><div style="font-size:1.7rem">🚚</div><h3>توصيل مجاني</h3><p>لجميع المدن المغربية ف 24-48 ساعة</p></div>
+      <div class="mini"><div style="font-size:1.7rem">🤝</div><h3>الدفع عند الاستلام</h3><p>ما تخلص حتى توصلك الأمانة لباب الدار</p></div>
+      <div class="mini"><div style="font-size:1.7rem">🌾</div><h3>طبيعية 100%</h3><p>بدون مواد حافظة أو صناعية (100غ)</p></div>
     </section>
 
-    <section class="section-card">
-      <h2 class="section-title">علاش الخميرة البلدية ديال RaHa BIO هي الأفضل؟</h2>
-      <ul class="benefits-list">
-        <li>🌾 كتعاون على الهضم وخفيفة على المعدة والمصران (بلا نفخ وغازات)</li>
-        <li>🥖 كتعطي خبز تقليدي رطب، بنين وبمذاق زمان الأصيل</li>
-        <li>⏱️ مجففة وساهلة التفعيل والاستعمال بلا تمارة ديال التربية اليومية</li>
-        <li>🌿 خالية 100% من الخميرة الكيميائية والمواد الصناعية</li>
+    <section class="card">
+      <h2 class="ttl">علاش الخميرة البلدية ديال RaHa BIO هي الأفضل؟</h2>
+      <ul class="list">
+        <li>🌾 خفيفة على المعدة والمصران (بلا نفخ وغازات)</li>
+        <li>🥖 خبز تقليدي رطب، بنين وبمذاق زمان</li>
+        <li>⏱️ ساهلة التفعيل ف 5 لـ 10 دقائق بلا تمارة</li>
+        <li>🌿 خالية 100% من الخميرة الكيميائية</li>
       </ul>
     </section>
 
-    <section class="section-card">
-      <h2 class="section-title">طريقة الاستعمال الساهلة ف 3 خطوات</h2>
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <h4>التخليط</h4>
-          <p>ديري الكمية المناسبة من الخميرة البلدية المجففة مع الماء الدافئ.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <h4>التفعيل (5-10 دقائق)</h4>
-          <p>خليها ترتاح غير 5 إلى 10 دقائق حتى يبانو الفقاعات الفوق.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <h4>العجن والطياب</h4>
-          <p>عجني بيها خبزك بشكل عادي واستمتعي بخبز بلدي صحي وبنين!</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="order-form" class="section-card order-box">
-      <div id="formContainer">
-        <h2 class="section-title">📝 اطلب دابا واستافد من التوصيل المجاني</h2>
-        <p style="text-align:center; color:var(--muted); margin-bottom:20px; font-size:0.95rem;">
-          اختار العرض وعمر معلوماتك باش نتصلو بيك لتأكيد الطلب
-        </p>
-
+    <section id="order" class="card obox">
+      <div id="fWrap">
+        <h2 class="ttl">📝 استمارة الطلب السريع</h2>
         <form id="codForm">
-          <div class="offers-grid">
-            <label class="offer-card active" onclick="selectOffer(this, 'قنينة واحدة (100g)', 99)">
-              <input type="radio" name="offerChoice" value="قنينة واحدة (100g)" checked />
-              <div class="offer-title">🍯 قنينة واحدة (100 غرام)</div>
-              <div class="offer-sub">التوصيل مجاني لجميع المدن</div>
-              <div class="offer-price">99 درهم</div>
+          <div class="offers">
+            <label class="off on" onclick="pick(this,'قنينة واحدة (100g)',99)">
+              <input type="radio" name="o" checked /><b>🍯 قنينة واحدة (100غ)</b><div style="font-size:.83rem;color:var(--m)">توصيل مجاني</div><div style="font-size:1.35rem;font-weight:900;color:var(--g)">99 درهم</div>
             </label>
-
-            <label class="offer-card" onclick="selectOffer(this, 'عرض 3 قنينات (3x100g)', 189)">
-              <span class="best-badge">الأكثر طلباً 🔥</span>
-              <input type="radio" name="offerChoice" value="عرض 3 قنينات (3x100g)" />
-              <div class="offer-title">🍯🍯🍯 عرض 3 قنينات</div>
-              <div class="offer-sub">وفر أكثر (63 درهم للقنينة!) + توصيل مجاني</div>
-              <div class="offer-price">189 درهم</div>
+            <label class="off" onclick="pick(this,'عرض 3 قنينات (3x100g)',189)">
+              <span class="best">الأكثر طلباً 🔥</span><input type="radio" name="o" /><b>🍯🍯🍯 عرض 3 قنينات</b><div style="font-size:.83rem;color:var(--m)">وفر أكثر + توصيل مجاني</div><div style="font-size:1.35rem;font-weight:900;color:var(--g)">189 درهم</div>
             </label>
           </div>
-
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="fullName">الاسم الكامل *</label>
-              <input type="text" id="fullName" name="fullName" placeholder="مثال: فاطمة الزهراء" required />
-            </div>
-
-            <div class="form-group">
-              <label for="phone">رقم الهاتف *</label>
-              <input type="tel" id="phone" name="phone" placeholder="مثال: 0612345678" required dir="ltr" style="text-align:right;" />
-            </div>
-
-            <div class="form-group">
-              <label for="city">المدينة *</label>
-              <input type="text" id="city" name="city" placeholder="مثال: الدار البيضاء، الرباط، فاس..." required />
-            </div>
-
-            <div class="form-group">
-              <label for="address">العنوان أو الحي *</label>
-              <input type="text" id="address" name="address" placeholder="الحي، الشارع، رقم الدار..." required />
-            </div>
+          <div class="fgrid">
+            <div><label>الاسم الكامل *</label><input type="text" id="fullName" placeholder="مثال: فاطمة الزهراء" required /></div>
+            <div><label>رقم الهاتف *</label><input type="tel" id="phone" placeholder="0612345678" required dir="ltr" style="text-align:right" /></div>
+            <div><label>المدينة *</label><input type="text" id="city" placeholder="الدار البيضاء، الرباط..." required /></div>
+            <div><label>العنوان أو الحي *</label><input type="text" id="address" placeholder="الحي، الشارع، رقم الدار" required /></div>
           </div>
-
-          <div class="summary-box">
-            <div class="summary-row">
-              <span>العرض المختار:</span>
-              <strong id="summaryOffer">قنينة واحدة (100g)</strong>
-            </div>
-            <div class="summary-row">
-              <span>مصاريف التوصيل:</span>
-              <strong style="color:var(--primary);">مجاني (0 درهم)</strong>
-            </div>
-            <div class="summary-total">
-              <span>المجموع عند الاستلام:</span>
-              <span id="summaryPrice">99 درهم</span>
-            </div>
+          <div class="sum">
+            <div class="row"><span>العرض المختار:</span><strong id="sOff">قنينة واحدة (100g)</strong></div>
+            <div class="row"><span>التوصيل:</span><strong style="color:var(--g)">مجاني (0 درهم)</strong></div>
+            <div class="tot"><span>المجموع عند الاستلام:</span><span id="sPri">99 درهم</span></div>
           </div>
-
-          <div id="errorMsg" class="error-msg"></div>
-
-          <button type="submit" id="submitBtn" class="btn-primary">
-            ✅ تأكيد الطلب الآن
-          </button>
+          <div id="err" class="err"></div>
+          <button type="submit" id="sBtn" class="btn">✅ تأكيد الطلب الآن</button>
         </form>
       </div>
-
-      <div id="successBox" class="success-box">
-        <div class="success-icon">🎉</div>
+      <div id="okBox" class="ok">
+        <div style="font-size:3.5rem">🎉</div>
         <h2>تم تسجيل طلبك بنجاح!</h2>
-        <p>شكراً لثقتك في راحة بيو (RaHa BIO). غادي يتصل بيك فريقنا ف أقرب وقت لتأكيد العنوان وموعد التوصيل.</p>
-        <div class="success-details" id="successDetails"></div>
-        <button onclick="resetForm()" class="btn-primary" style="max-width:280px; margin:0 auto; background:var(--primary);">
-          إرسال طلب آخر
-        </button>
+        <p>شكراً لثقتك في RaHa BIO. غادي يتصل بيك فريقنا ف أقرب وقت لتأكيد الطلب.</p>
+        <div id="det" class="det"></div>
+        <button onclick="rst()" class="btn" style="max-width:260px;margin:0 auto;background:var(--g)">إرسال طلب آخر</button>
       </div>
     </section>
-
-    <footer>
-      © 2026 RaHa BIO (راحة بيو) - الخميرة البلدية المجففة الطبيعية | جميع الحقوق محفوظة
-    </footer>
+    <footer>© 2026 RaHa BIO (راحة بيو) - جميع الحقوق محفوظة</footer>
   </div>
 
-  <div class="sticky-cta">
-    <a href="#order-form" class="btn-primary" style="padding:12px;">🛒 اطلب الآن (99 درهم - توصيل مجاني)</a>
-  </div>
+  <div class="sticky"><a href="#order" class="btn" style="padding:11px">🛒 اطلب الآن (99 درهم - توصيل مجاني)</a></div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbygLjb8NEvTWL0RSPkXF-qoVlwwBymbP3Ge4c8Uh9301e89bp_kzOsf1WPcRZD_dps36g/exec";
-
-    let selectedOfferName = "قنينة واحدة (100g)";
-    let selectedOfferPrice = 99;
-
-    function selectOffer(cardElement, offerName, price) {
-      document.querySelectorAll('.offer-card').forEach(c => c.classList.remove('active'));
-      cardElement.classList.add('active');
-      selectedOfferName = offerName;
-      selectedOfferPrice = price;
-
-      document.getElementById('summaryOffer').textContent = offerName;
-      document.getElementById('summaryPrice').textContent = price + " درهم";
+    let offName = "قنينة واحدة (100g)", offPrice = 99;
+    function pick(el,name,price){
+      document.querySelectorAll('.off').forEach(x=>x.classList.remove('on'));
+      el.classList.add('on'); offName=name; offPrice=price;
+      document.getElementById('sOff').textContent=name;
+      document.getElementById('sPri').textContent=price+" درهم";
     }
-
-    const form = document.getElementById('codForm');
-    const errorMsg = document.getElementById('errorMsg');
-    const submitBtn = document.getElementById('submitBtn');
-
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      errorMsg.style.display = 'none';
-
-      const fullName = document.getElementById('fullName').value.trim();
-      const phone = document.getElementById('phone').value.trim().replace(/\s+/g, '');
-      const city = document.getElementById('city').value.trim();
-      const address = document.getElementById('address').value.trim();
-
-      const phoneRegex = /^(0|\+212|212)[5-7][0-9]{8}$/;
-      if (!phoneRegex.test(phone)) {
-        errorMsg.textContent = "⚠️ عفاك دخل رقم هاتف مغربي صحيح (مثال: 0612345678)";
-        errorMsg.style.display = 'block';
-        return;
+    const form=document.getElementById('codForm'), err=document.getElementById('err'), btn=document.getElementById('sBtn');
+    form.addEventListener('submit',async function(e){
+      e.preventDefault(); err.style.display='none';
+      const fullName=document.getElementById('fullName').value.trim();
+      const phone=document.getElementById('phone').value.trim().replace(/\s+/g,'');
+      const city=document.getElementById('city').value.trim();
+      const address=document.getElementById('address').value.trim();
+      if(!/^(0|\+212|212)[5-7][0-9]{8}$/.test(phone)){
+        err.textContent="⚠️ عفاك دخل رقم هاتف مغربي صحيح (مثال: 0612345678)";
+        err.style.display='block'; return;
       }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "⏳ جاري إرسال الطلب...";
-
-      const payload = new URLSearchParams();
-      payload.append('fullName', fullName);
-      payload.append('phone', phone);
-      payload.append('city', city);
+      btn.disabled=true; btn.textContent="⏳ جاري إرسال الطلب...";
+      const body=new URLSearchParams({fullName,phone,city,address,offer:offName,price:offPrice+" DH"});
+      try{
+        const res=await fetch(SCRIPT_URL,{method:'POST',body});
+        const data=await res.json();
+        if(data.status==='success'){
+          document.getElementById('fWrap').style.display='none';
+          document.getElementById('okBox').style.display='block';
+          document.getElementById('det').innerHTML=`<p><b>الاسم:</b> ${fullName}</p><p><b>الهاتف:</b> ${phone}</p><p><b>المدينة:</b> ${city} - ${address}</p><p><b>العرض:</b> ${offName}</p><p><b>الثمن:</b> ${offPrice} درهم (توصيل مجاني)</p>`;
+        } else throw new Error(data.message||'Error');
+      }catch(e2){
+        err.textContent="❌ وقع مشكل ف الإرسال. تأكد من الأنترنيت أو عاود جرب.";
+        err.style.display='block';
+      }finally{
+        btn.disabled=false; btn.textContent="✅ تأكيد الطلب الآن";
+      }
+    });
+    function rst(){
+      form.reset();
+      document.querySelectorAll('.off').forEach((x,i)=>x.classList.toggle('on',i===0));
+      offName="قنينة واحدة (100g)"; offPrice=99;
+      document.getElementById('sOff').textContent=offName;
+      document.getElementById('sPri').textContent="99 درهم";
+      document.getElementById('okBox').style.display='none';
+      document.getElementById('fWrap').style.display='block';
+    }
+  </script>
+</body>
+</html>
