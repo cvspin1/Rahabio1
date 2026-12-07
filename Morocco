@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RahaBio Khmira - العرض الحصري مع التوصيل المجاني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #166534;
+      --primary-dark: #14532d;
+      --cta: #ea580c;
+      --cta-hover: #c2410c;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 75px;
+    }
+
+    .top-bar {
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      text-align: center;
+      padding: 10px 15px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .hero {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .product-media {
+      background: linear-gradient(145deg, #f0fdf4, #dcfce7);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-media img {
+      max-width: 100%;
+      max-height: 340px;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+
+    .fallback-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--primary-dark);
+    }
+
+    .fallback-icon { font-size: 4rem; }
+
+    .badge-free {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--cta);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+    }
+
+    .hero-info h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .rating {
+      color: #f59e0b;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .rating span {
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .hero-desc {
+      color: #334155;
+      font-size: 1.02rem;
+      margin-bottom: 18px;
+    }
+
+    .price-highlight {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #f0fdf4;
+      border: 1px dashed #22c55e;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .price-now {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .price-old {
+      font-size: 1.1rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      background: var(--cta);
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 15px 22px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--cta-hover);
+      transform: translateY(-2px);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .trust-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .trust-item .icon { font-size: 1.8rem; margin-bottom: 6px; }
+    .trust-item h3 { font-size: 1rem; font-weight: 800; margin-bottom: 4px; }
+    .trust-item p { font-size: 0.86rem; color: var(--muted); }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .benefits-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .benefits-list li {
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border-right: 4px solid var(--primary);
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .order-box { border: 2px solid var(--primary); }
+
+    .offers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .offer-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+      background: #fff;
+    }
+
+    .offer-card input[type="radio"] { display: none; }
+
+    .offer-card.active {
+      border-color: var(--primary);
+      background: #f0fdf4;
+      box-shadow: 0 6px 16px rgba(22, 101, 52, 0.14);
+    }
+
+    .best-badge {
+      position: absolute;
+      top: -11px;
+      left: 14px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .offer-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 4px; }
+    .offer-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+    .offer-price { font-size: 1.45rem; font-weight: 900; color: var(--primary); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    label { font-weight: 700; font-size: 0.92rem; }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+
+    input:focus { border-color: var(--primary); }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      display: none;
+      font-size: 0.92rem;
+    }
+
+    .success-box { display: none; text-align: center; padding: 28px 16px; }
+    .success-icon { font-size: 4rem; margin-bottom: 10px; }
+    .success-box h2 { color: var(--primary); font-size: 1.6rem; font-weight: 900; margin-bottom: 10px; }
+
+    .success-details {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 16px auto;
+      max-width: 440px;
+      text-align: right;
+      font-size: 0.95rem;
+    }
+
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      padding: 10px 14px;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.1);
+      z-index: 40;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 16px; }
+      .hero-info h1 { font-size: 1.55rem; }
+      .trust-grid, .benefits-list, .offers-grid, .form-grid { grid-template-columns: 1fr; }
+      .sticky-cta { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    🚚 التوصيل بالمجان لجميع المدن المغربية | 💵 الدفع عند الاستلام
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <div class="product-media">
+        <span class="badge-free">توصيل مجاني 🇲🇦</span>
+        <img src="product.jpg" alt="RahaBio Khmira" onerror="this.style.display='none'; document.getElementById('fallbackBox').style.display='flex';" />
+        <div id="fallbackBox" class="fallback-box">
+          <div class="fallback-icon">🌿</div>
+          <strong>RahaBio Khmira</strong>
+          <small>(أضف صورة المنتج باسم product.jpg)</small>
+        </div>
+      </div>
+
+      <div class="hero-info">
+        <div class="rating">★★★★★ <span>(أكثر من 450 طلب مؤكد هذا الشهر)</span></div>
+        <h1>RahaBio Khmira الطبيعي 100%</h1>
+        <p class="hero-desc">
+          منتوج طبيعي بجودة عالية من RahaBio، محضر بعناية باش يعطيك أفضل النتائج. اطلب دابا واستافد من عرض التوصيل المجاني لباب الدار أو مكان العمل.
+        </p>
+
+        <div class="price-highlight">
+          <span class="price-now">ابتداءً من 99 درهم</span>
+          <span class="price-old">150 درهم</span>
+          <span style="background:#dcfce7; color:#166534; padding:4px 10px; border-radius:8px; font-weight:800; font-size:0.85rem;">وفر أكثر مع عرض 3 قطع!</span>
+        </div>
+
+        <a href="#order-form" class="btn-primary">🛒 اطلب الآن - الدفع عند الاستلام</a>
+      </div>
+    </section>
+
+    <section class="trust-grid">
+      <div class="trust-item">
+        <div class="icon">🚚</div>
+        <h3>توصيل مجاني وسريع</h3>
+        <p>كيوصلك الطلب ف 24 لـ 48 ساعة لجميع المدن</p>
+      </div>
+      <div class="trust-item">
+        <div class="icon">🤝</div>
+        <h3>الدفع عند الاستلام</h3>
+        <p>ما تخلص حتى توصلك الأمانة وتشوفها بعينيك</p>
+      </div>
+      <div class="trust-item">
+        <div class="icon">✅</div>
+        <h3>جودة مضمونة 100%</h3>
+        <p>منتوج طبيعي أصلي ومجرب من طرف الزبناء</p>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">علاش تختار RahaBio Khmira؟</h2>
+      <ul class="benefits-list">
+        <li>✔️ مكونات طبيعية 100% خالية من المواد الضارة</li>
+        <li>✔️ نتائج فعالة وملموسة من الأسابيع الأولى</li>
+        <li>✔️ مناسب للاستعمال اليومي بكل أمان</li>
+        <li>✔️ ثمن مناسب مقارنة بالجودة العالية</li>
+      </ul>
+    </section>
+
+    <section id="order-form" class="section-card order-box">
+      <div id="formContainer">
+        <h2 class="section-title">📝 استمارة الطلب السريع</h2>
+        <p style="text-align:center; color:var(--muted); margin-bottom:20px; font-size:0.95rem;">
+          اختار العرض المناسب وعمر معلوماتك باش نتصلو بيك لتأكيد الطلب
+        </p>
+
+        <form id="codForm">
+          <div class="offers-grid">
+            <label class="offer-card active" onclick="selectOffer(this, 'قطعة واحدة (1x)', 99)">
+              <input type="radio" name="offerChoice" value="قطعة واحدة (1x)" checked />
+              <div class="offer-title">📦 قطعة واحدة</div>
+              <div class="offer-sub">التوصيل مجاني لجميع المدن</div>
+              <div class="offer-price">99 درهم</div>
+            </label>
+
+            <label class="offer-card" onclick="selectOffer(this, 'عرض 3 قطع (3x)', 189)">
+              <span class="best-badge">الأكثر طلباً 🔥</span>
+              <input type="radio" name="offerChoice" value="عرض 3 قطع (3x)" />
+              <div class="offer-title">📦📦📦 عرض 3 قطع</div>
+              <div class="offer-sub">تخفيض كبير + توصيل مجاني</div>
+              <div class="offer-price">189 درهم</div>
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName">الاسم الكامل *</label>
+              <input type="text" id="fullName" name="fullName" placeholder="مثال: سلمى العلمي" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">رقم الهاتف *</label>
+              <input type="tel" id="phone" name="phone" placeholder="مثال: 0612345678" required dir="ltr" style="text-align:right;" />
+            </div>
+
+            <div class="form-group">
+              <label for="city">المدينة *</label>
+              <input type="text" id="city" name="city" placeholder="مثال: الدار البيضاء، الرباط، مراكش..." required />
+            </div>
+
+            <div class="form-group">
+              <label for="address">العنوان أو الحي *</label>
+              <input type="text" id="address" name="address" placeholder="الحي، الشارع، رقم الدار..." required />
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>العرض المختار:</span>
+              <strong id="summaryOffer">قطعة واحدة (1x)</strong>
+            </div>
+            <div class="summary-row">
+              <span>مصاريف التوصيل:</span>
+              <strong style="color:var(--primary);">مجاني (0 درهم)</strong>
+            </div>
+            <div class="summary-total">
+              <span>المجموع عند الاستلام:</span>
+              <span id="summaryPrice">99 درهم</span>
+            </div>
+          </div>
+
+          <div id="errorMsg" class="error-msg"></div>
+
+          <button type="submit" id="submitBtn" class="btn-primary">
+            ✅ تأكيد الطلب الآن
+          </button>
+        </form>
+      </div>
+
+      <div id="successBox" class="success-box">
+        <div class="success-icon">🎉</div>
+        <h2>تم تسجيل طلبك بنجاح!</h2>
+        <p>شكراً لثقتك بنا. غادي يتصل بيك فريقنا ف أقرب وقت باش يأكد معاك العنوان وموعد التوصيل.</p>
+        <div class="success-details" id="successDetails"></div>
+        <button onclick="resetForm()" class="btn-primary" style="max-width:280px; margin:0 auto; background:var(--primary);">
+          إرسال طلب آخر
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 RahaBio Khmira - جميع الحقوق محفوظة | الدفع عند الاستلام بالمغرب
+    </footer>
+  </div>
+
+  <div class="sticky-cta">
+    <a href="#order-form" class="btn-primary" style="padding:12px;">🛒 اطلب الآن (ابتداءً من 99 درهم)</a>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbygLjb8NEvTWL0RSPkXF-qoVlwwBymbP3Ge4c8Uh9301e89bp_kzOsf1WPcRZD_dps36g/exec";
+
+    let selectedOfferName = "قطعة واحدة (1x)";
+    let selectedOfferPrice = 99;
+
+    function selectOffer(cardElement, offerName, price) {
+      document.querySelectorAll('.offer-card').forEach(c => c.classList.remove('active'));
+      cardElement.classList.add('active');
+      selectedOfferName = offerName;
+      selectedOfferPrice = price;
+
+      document.getElementById('summaryOffer').textContent = offerName;
+      document.getElementById('summaryPrice').textContent = price + " درهم";
+    }
+
+    const form = document.getElementById('codForm');
+    const errorMsg = document.getElementById('errorMsg');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      errorMsg.style.display = 'none';
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim().replace(/\s+/g, '');
+      const city = document.getElementById('city').value.trim();
+      const address = document.getElementById('address').value.trim();
+
+      const phoneRegex = /^(0|\+212|212)[5-7][0-9]{8}$/;
+      if (!phoneRegex.test(phone)) {
+        errorMsg.textContent = "⚠️ عفاك دخل رقم هاتف مغربي صحيح (مثال: 0612345678)";
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "⏳ جاري إرسال الطلب...";
+
+      const payload = new URLSearchParams();
+      payload.append('fullName', fullName);
+      payload.append('phone', phone);
+      payload.append('city', city);
+      payload.append('address', address);
+      payload.append('offer', selectedOfferName);
+      payload.append('price', selectedOfferPrice + " DH");
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: payload
+        });
+
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          document.getElementById('formContainer').style.display = 'none';
+          document.getElementById('successBox').style.display = 'block';
+          document.getElementById('successDetails').innerHTML = `
+            <p><strong>الاسم:</strong> ${fullName}</p>
+            <p><strong>الهاتف:</strong> ${phone}</p>
+            <p><strong>المدينة:</strong> ${city} - ${address}</p>
+            <p><strong>العرض:</strong> ${selectedOfferName}</p>
+            <p><strong>الثمن:</strong> ${selectedOfferPrice} درهم (توصيل مجاني)</p>
+          `;
+        } else {
+          throw new Error(result.message || "Erreur");
+        }
+      } catch (err) {
+        errorMsg.textContent = "❌ وقع مشكل ف الإرسال. تأكد من الأنترنيت أو عاود جرب مرة أخرى.";
+        errorMsg.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "✅ تأكيد الطلب الآن";
+      }
+    });
+
+    function resetForm() {
+      form.reset();
+      document.querySelectorAll('.offer-card').forEach((c, idx) => {
+        c.classList.toggle('active', idx === 0);
+      });
+      selectedOfferName = "قطعة واحدة (1x)";
+      selectedOfferPrice = 99;
+      document.getElementById('summaryOffer').textContent = selectedOfferName;
+      document.getElementById('summaryPrice').textContent = "99 درهم";
+      document.getElementById('successBox').style.display = 'none';
+      document.getElementById('formContainer').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
