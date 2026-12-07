@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RahaBio Khmira - العرض الحصري مع التوصيل المجاني</title>
+  <title>RaHa BIO - الخميرة البلدية المجففة الطبيعية 100%</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -11,13 +11,14 @@
     :root {
       --primary: #166534;
       --primary-dark: #14532d;
+      --bread: #b45309;
       --cta: #ea580c;
       --cta-hover: #c2410c;
-      --bg: #f8fafc;
+      --bg: #fdfbf7;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: #e5e7eb;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,16 +28,16 @@
       font-family: 'Cairo', sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
-      padding-bottom: 75px;
+      line-height: 1.7;
+      padding-bottom: 78px;
     }
 
     .top-bar {
       background: linear-gradient(90deg, var(--primary-dark), var(--primary));
       color: #fff;
       text-align: center;
-      padding: 10px 15px;
-      font-size: 0.92rem;
+      padding: 10px 14px;
+      font-size: 0.9rem;
       font-weight: 700;
       position: sticky;
       top: 0;
@@ -47,29 +48,29 @@
     .container {
       max-width: 980px;
       margin: 0 auto;
-      padding: 20px 16px;
+      padding: 18px 14px;
     }
 
     .hero {
       background: var(--card);
       border-radius: 20px;
-      padding: 24px;
+      padding: 22px;
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 28px;
+      gap: 26px;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       border: 1px solid var(--border);
     }
 
     .product-media {
-      background: linear-gradient(145deg, #f0fdf4, #dcfce7);
+      background: linear-gradient(145deg, #fef3c7, #f0fdf4);
       border-radius: 16px;
-      padding: 20px;
+      padding: 16px;
       text-align: center;
       position: relative;
-      min-height: 280px;
+      min-height: 290px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -78,18 +79,19 @@
     }
 
     .product-media img {
-      max-width: 100%;
-      max-height: 340px;
+      width: 100%;
+      max-height: 360px;
       border-radius: 12px;
-      object-fit: contain;
+      object-fit: cover;
     }
 
     .fallback-box {
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       color: var(--primary-dark);
+      padding: 20px;
     }
 
     .fallback-icon { font-size: 4rem; }
@@ -101,24 +103,36 @@
       background: var(--cta);
       color: #fff;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       padding: 6px 14px;
       border-radius: 999px;
       box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+      z-index: 2;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      background: #dcfce7;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     .hero-info h1 {
-      font-size: 2rem;
+      font-size: 1.9rem;
       font-weight: 900;
       color: var(--primary-dark);
-      line-height: 1.3;
+      line-height: 1.35;
       margin-bottom: 10px;
     }
 
     .rating {
       color: #f59e0b;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       margin-bottom: 12px;
     }
 
@@ -130,30 +144,30 @@
 
     .hero-desc {
       color: #334155;
-      font-size: 1.02rem;
+      font-size: 1rem;
       margin-bottom: 18px;
     }
 
     .price-highlight {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
       background: #f0fdf4;
-      border: 1px dashed #22c55e;
+      border: 1.5px dashed #22c55e;
       padding: 12px 16px;
       border-radius: 12px;
       margin-bottom: 18px;
     }
 
     .price-now {
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 900;
       color: var(--primary);
     }
 
     .price-old {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--muted);
       text-decoration: line-through;
     }
@@ -166,7 +180,7 @@
       text-align: center;
       text-decoration: none;
       font-family: inherit;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       padding: 15px 22px;
       border-radius: 12px;
@@ -185,7 +199,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .trust-item {
@@ -204,13 +218,13 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 24px;
+      padding: 22px;
+      margin-bottom: 22px;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
     }
 
     .section-title {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 900;
       color: var(--primary-dark);
       margin-bottom: 16px;
@@ -225,13 +239,43 @@
     }
 
     .benefits-list li {
-      background: #f8fafc;
-      padding: 12px 14px;
+      background: #fefce8;
+      padding: 13px 15px;
       border-radius: 12px;
-      border-right: 4px solid var(--primary);
-      font-weight: 600;
-      font-size: 0.96rem;
+      border-right: 4px solid var(--bread);
+      font-weight: 700;
+      font-size: 0.95rem;
     }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .step-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      border-radius: 50%;
+      margin-bottom: 8px;
+    }
+
+    .step-card h4 { font-size: 1rem; font-weight: 800; margin-bottom: 4px; color: var(--primary-dark); }
+    .step-card p { font-size: 0.88rem; color: var(--muted); }
 
     .order-box { border: 2px solid var(--primary); }
 
@@ -239,7 +283,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .offer-card {
@@ -273,7 +317,7 @@
     }
 
     .offer-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 4px; }
-    .offer-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+    .offer-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
     .offer-price { font-size: 1.45rem; font-weight: 900; color: var(--primary); }
 
     .form-grid {
@@ -374,8 +418,8 @@
 
     @media (max-width: 768px) {
       .hero { grid-template-columns: 1fr; padding: 16px; }
-      .hero-info h1 { font-size: 1.55rem; }
-      .trust-grid, .benefits-list, .offers-grid, .form-grid { grid-template-columns: 1fr; }
+      .hero-info h1 { font-size: 1.5rem; }
+      .trust-grid, .benefits-list, .steps-grid, .offers-grid, .form-grid { grid-template-columns: 1fr; }
       .sticky-cta { display: block; }
     }
   </style>
@@ -390,25 +434,26 @@
     <section class="hero">
       <div class="product-media">
         <span class="badge-free">توصيل مجاني 🇲🇦</span>
-        <img src="product.jpg" alt="RahaBio Khmira" onerror="this.style.display='none'; document.getElementById('fallbackBox').style.display='flex';" />
+        <img src="product.jpg" alt="الخميرة البلدية المجففة RaHa BIO" onerror="this.style.display='none'; document.getElementById('fallbackBox').style.display='flex';" />
         <div id="fallbackBox" class="fallback-box">
-          <div class="fallback-icon">🌿</div>
-          <strong>RahaBio Khmira</strong>
+          <div class="fallback-icon">🌾</div>
+          <strong>RaHa BIO - الخميرة البلدية المجففة</strong>
           <small>(أضف صورة المنتج باسم product.jpg)</small>
         </div>
       </div>
 
       <div class="hero-info">
-        <div class="rating">★★★★★ <span>(أكثر من 450 طلب مؤكد هذا الشهر)</span></div>
-        <h1>RahaBio Khmira الطبيعي 100%</h1>
+        <span class="brand-tag">🌿 راحة بيو | RaHa BIO الأصيلة</span>
+        <div class="rating">★★★★★ <span>(أكثر من 4,100 متابع وزبون يثقون بنا)</span></div>
+        <h1>الخميرة البلدية المجففة — طبيعية وصحية 100%</h1>
         <p class="hero-desc">
-          منتوج طبيعي بجودة عالية من RahaBio، محضر بعناية باش يعطيك أفضل النتائج. اطلب دابا واستافد من عرض التوصيل المجاني لباب الدار أو مكان العمل.
+          عييتي من الانتفاخ ومشاكل المصران مع الخبز العادي؟ رجعي لمذاق الخبز البلدي التقليدي ديال زمان! خميرة بلدية مجففة (100غ) مصوبة بطريقة تقليدية وخالية تماماً من المواد الصناعية.
         </p>
 
         <div class="price-highlight">
-          <span class="price-now">ابتداءً من 99 درهم</span>
-          <span class="price-old">150 درهم</span>
-          <span style="background:#dcfce7; color:#166534; padding:4px 10px; border-radius:8px; font-weight:800; font-size:0.85rem;">وفر أكثر مع عرض 3 قطع!</span>
+          <span class="price-now">99 درهم فقط</span>
+          <span class="price-old">140 درهم</span>
+          <span style="background:#fef3c7; color:#92400e; padding:4px 10px; border-radius:8px; font-weight:800; font-size:0.85rem;">🔥 عرض 3 قنينات بـ 189 درهم فقط!</span>
         </div>
 
         <a href="#order-form" class="btn-primary">🛒 اطلب الآن - الدفع عند الاستلام</a>
@@ -418,52 +463,73 @@
     <section class="trust-grid">
       <div class="trust-item">
         <div class="icon">🚚</div>
-        <h3>توصيل مجاني وسريع</h3>
-        <p>كيوصلك الطلب ف 24 لـ 48 ساعة لجميع المدن</p>
+        <h3>توصيل مجاني لجميع المدن</h3>
+        <p>توصيل سريع لباب الدار أو العمل ف 24 لـ 48 ساعة</p>
       </div>
       <div class="trust-item">
         <div class="icon">🤝</div>
         <h3>الدفع عند الاستلام</h3>
-        <p>ما تخلص حتى توصلك الأمانة وتشوفها بعينيك</p>
+        <p>ما تخلص والو حتى توصلك القنينة وتشوفها بعينيك</p>
       </div>
       <div class="trust-item">
-        <div class="icon">✅</div>
-        <h3>جودة مضمونة 100%</h3>
-        <p>منتوج طبيعي أصلي ومجرب من طرف الزبناء</p>
+        <div class="icon">🌾</div>
+        <h3>طبيعية 100% بدون إضافات</h3>
+        <p>خالية من المواد الصناعية والحافظة، وزن 100غ صافي</p>
       </div>
     </section>
 
     <section class="section-card">
-      <h2 class="section-title">علاش تختار RahaBio Khmira؟</h2>
+      <h2 class="section-title">علاش الخميرة البلدية ديال RaHa BIO هي الأفضل؟</h2>
       <ul class="benefits-list">
-        <li>✔️ مكونات طبيعية 100% خالية من المواد الضارة</li>
-        <li>✔️ نتائج فعالة وملموسة من الأسابيع الأولى</li>
-        <li>✔️ مناسب للاستعمال اليومي بكل أمان</li>
-        <li>✔️ ثمن مناسب مقارنة بالجودة العالية</li>
+        <li>🌾 كتعاون على الهضم وخفيفة على المعدة والمصران (بلا نفخ وغازات)</li>
+        <li>🥖 كتعطي خبز تقليدي رطب، بنين وبمذاق زمان الأصيل</li>
+        <li>⏱️ مجففة وساهلة التفعيل والاستعمال بلا تمارة ديال التربية اليومية</li>
+        <li>🌿 خالية 100% من الخميرة الكيميائية والمواد الصناعية</li>
       </ul>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">طريقة الاستعمال الساهلة ف 3 خطوات</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>التخليط</h4>
+          <p>ديري الكمية المناسبة من الخميرة البلدية المجففة مع الماء الدافئ.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>التفعيل (5-10 دقائق)</h4>
+          <p>خليها ترتاح غير 5 إلى 10 دقائق حتى يبانو الفقاعات الفوق.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>العجن والطياب</h4>
+          <p>عجني بيها خبزك بشكل عادي واستمتعي بخبز بلدي صحي وبنين!</p>
+        </div>
+      </div>
     </section>
 
     <section id="order-form" class="section-card order-box">
       <div id="formContainer">
-        <h2 class="section-title">📝 استمارة الطلب السريع</h2>
+        <h2 class="section-title">📝 اطلب دابا واستافد من التوصيل المجاني</h2>
         <p style="text-align:center; color:var(--muted); margin-bottom:20px; font-size:0.95rem;">
-          اختار العرض المناسب وعمر معلوماتك باش نتصلو بيك لتأكيد الطلب
+          اختار العرض وعمر معلوماتك باش نتصلو بيك لتأكيد الطلب
         </p>
 
         <form id="codForm">
           <div class="offers-grid">
-            <label class="offer-card active" onclick="selectOffer(this, 'قطعة واحدة (1x)', 99)">
-              <input type="radio" name="offerChoice" value="قطعة واحدة (1x)" checked />
-              <div class="offer-title">📦 قطعة واحدة</div>
+            <label class="offer-card active" onclick="selectOffer(this, 'قنينة واحدة (100g)', 99)">
+              <input type="radio" name="offerChoice" value="قنينة واحدة (100g)" checked />
+              <div class="offer-title">🍯 قنينة واحدة (100 غرام)</div>
               <div class="offer-sub">التوصيل مجاني لجميع المدن</div>
               <div class="offer-price">99 درهم</div>
             </label>
 
-            <label class="offer-card" onclick="selectOffer(this, 'عرض 3 قطع (3x)', 189)">
+            <label class="offer-card" onclick="selectOffer(this, 'عرض 3 قنينات (3x100g)', 189)">
               <span class="best-badge">الأكثر طلباً 🔥</span>
-              <input type="radio" name="offerChoice" value="عرض 3 قطع (3x)" />
-              <div class="offer-title">📦📦📦 عرض 3 قطع</div>
-              <div class="offer-sub">تخفيض كبير + توصيل مجاني</div>
+              <input type="radio" name="offerChoice" value="عرض 3 قنينات (3x100g)" />
+              <div class="offer-title">🍯🍯🍯 عرض 3 قنينات</div>
+              <div class="offer-sub">وفر أكثر (63 درهم للقنينة!) + توصيل مجاني</div>
               <div class="offer-price">189 درهم</div>
             </label>
           </div>
@@ -471,7 +537,7 @@
           <div class="form-grid">
             <div class="form-group">
               <label for="fullName">الاسم الكامل *</label>
-              <input type="text" id="fullName" name="fullName" placeholder="مثال: سلمى العلمي" required />
+              <input type="text" id="fullName" name="fullName" placeholder="مثال: فاطمة الزهراء" required />
             </div>
 
             <div class="form-group">
@@ -481,7 +547,7 @@
 
             <div class="form-group">
               <label for="city">المدينة *</label>
-              <input type="text" id="city" name="city" placeholder="مثال: الدار البيضاء، الرباط، مراكش..." required />
+              <input type="text" id="city" name="city" placeholder="مثال: الدار البيضاء، الرباط، فاس..." required />
             </div>
 
             <div class="form-group">
@@ -493,7 +559,7 @@
           <div class="summary-box">
             <div class="summary-row">
               <span>العرض المختار:</span>
-              <strong id="summaryOffer">قطعة واحدة (1x)</strong>
+              <strong id="summaryOffer">قنينة واحدة (100g)</strong>
             </div>
             <div class="summary-row">
               <span>مصاريف التوصيل:</span>
@@ -516,7 +582,7 @@
       <div id="successBox" class="success-box">
         <div class="success-icon">🎉</div>
         <h2>تم تسجيل طلبك بنجاح!</h2>
-        <p>شكراً لثقتك بنا. غادي يتصل بيك فريقنا ف أقرب وقت باش يأكد معاك العنوان وموعد التوصيل.</p>
+        <p>شكراً لثقتك في راحة بيو (RaHa BIO). غادي يتصل بيك فريقنا ف أقرب وقت لتأكيد العنوان وموعد التوصيل.</p>
         <div class="success-details" id="successDetails"></div>
         <button onclick="resetForm()" class="btn-primary" style="max-width:280px; margin:0 auto; background:var(--primary);">
           إرسال طلب آخر
@@ -525,18 +591,18 @@
     </section>
 
     <footer>
-      © 2026 RahaBio Khmira - جميع الحقوق محفوظة | الدفع عند الاستلام بالمغرب
+      © 2026 RaHa BIO (راحة بيو) - الخميرة البلدية المجففة الطبيعية | جميع الحقوق محفوظة
     </footer>
   </div>
 
   <div class="sticky-cta">
-    <a href="#order-form" class="btn-primary" style="padding:12px;">🛒 اطلب الآن (ابتداءً من 99 درهم)</a>
+    <a href="#order-form" class="btn-primary" style="padding:12px;">🛒 اطلب الآن (99 درهم - توصيل مجاني)</a>
   </div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbygLjb8NEvTWL0RSPkXF-qoVlwwBymbP3Ge4c8Uh9301e89bp_kzOsf1WPcRZD_dps36g/exec";
 
-    let selectedOfferName = "قطعة واحدة (1x)";
+    let selectedOfferName = "قنينة واحدة (100g)";
     let selectedOfferPrice = 99;
 
     function selectOffer(cardElement, offerName, price) {
@@ -576,53 +642,3 @@
       payload.append('fullName', fullName);
       payload.append('phone', phone);
       payload.append('city', city);
-      payload.append('address', address);
-      payload.append('offer', selectedOfferName);
-      payload.append('price', selectedOfferPrice + " DH");
-
-      try {
-        const response = await fetch(SCRIPT_URL, {
-          method: 'POST',
-          body: payload
-        });
-
-        const result = await response.json();
-
-        if (result.status === 'success') {
-          document.getElementById('formContainer').style.display = 'none';
-          document.getElementById('successBox').style.display = 'block';
-          document.getElementById('successDetails').innerHTML = `
-            <p><strong>الاسم:</strong> ${fullName}</p>
-            <p><strong>الهاتف:</strong> ${phone}</p>
-            <p><strong>المدينة:</strong> ${city} - ${address}</p>
-            <p><strong>العرض:</strong> ${selectedOfferName}</p>
-            <p><strong>الثمن:</strong> ${selectedOfferPrice} درهم (توصيل مجاني)</p>
-          `;
-        } else {
-          throw new Error(result.message || "Erreur");
-        }
-      } catch (err) {
-        errorMsg.textContent = "❌ وقع مشكل ف الإرسال. تأكد من الأنترنيت أو عاود جرب مرة أخرى.";
-        errorMsg.style.display = 'block';
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "✅ تأكيد الطلب الآن";
-      }
-    });
-
-    function resetForm() {
-      form.reset();
-      document.querySelectorAll('.offer-card').forEach((c, idx) => {
-        c.classList.toggle('active', idx === 0);
-      });
-      selectedOfferName = "قطعة واحدة (1x)";
-      selectedOfferPrice = 99;
-      document.getElementById('summaryOffer').textContent = selectedOfferName;
-      document.getElementById('summaryPrice').textContent = "99 درهم";
-      document.getElementById('successBox').style.display = 'none';
-      document.getElementById('formContainer').style.display = 'block';
-    }
-  </script>
-
-</body>
-</html>
